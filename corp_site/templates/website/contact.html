@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Contact Us - {{ block.super }}
+{% endblock %}
+
+{% block content %}
+<h1>Contact Us</h1>
+<div class="row">
+    <div class="col-md-6">
+        <h2>Send us a message</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h2>Our Contact Information</h2>
+        <p><strong>Email:</strong> contact@mycorp.com</p>
+        <p><strong>Phone:</strong> +1 234 567 890</p>
+        <p><strong>Address:</strong> 123 MyCorp St, Suite 100, City, Country</p>
+    </div>
+</div>
+{% endblock %}
