@@ -33,6 +33,7 @@ ALLOWED_HOSTS = ['*']
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -63,6 +64,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
+                "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "website.context_processors.menu_links",
@@ -140,3 +142,28 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Media files (uploads)
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+# Jazzmin admin appearance
+JAZZMIN_SETTINGS = {
+    "site_title": "MyCorp Admin",
+    "site_header": "MyCorp Administration",
+    "site_brand": "MyCorp",
+    "welcome_sign": "Welcome to MyCorp admin",
+    "show_sidebar": True,
+    "navigation_expanded": True,
+    "site_logo": "img/logo.svg",
+    "topmenu_links": [
+        {"name": "Website", "url": "/", "new_window": False},
+        {"app": "website"},
+    ],
+    "icons": {
+        "website.Menu": "fa fa-bars",
+        "website.Page": "fa fa-file-text",
+        "website.HomeContent": "fa fa-home",
+        "website.Contact": "fa fa-envelope",
+    },
+}

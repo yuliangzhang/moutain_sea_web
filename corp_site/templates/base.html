@@ -8,34 +8,52 @@
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container-fluid">
-            <a class="navbar-brand" href="/">MyCorp</a>
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+                {% if company_settings and company_settings.logo %}
+                    <img src="{{ company_settings.logo.url }}" alt="Logo" width="28" height="28" class="rounded-circle">
+                {% else %}
+                    <img src="/static/img/logo.svg" alt="Logo" width="28" height="28">
+                {% endif %}
+                <span>{{ company_settings.name|default:"MyCorp" }}</span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     {% for menu in menu_links %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'website:page' menu.slug %}">{{ menu.title }}</a>
+                            {% if menu.slug == 'contact' %}
+                                <a class="nav-link" href="{% url 'website:contact' %}">{{ menu.title }}</a>
+                            {% else %}
+                                <a class="nav-link" href="{% url 'website:page' menu.slug %}">{{ menu.title }}</a>
+                            {% endif %}
                         </li>
                     {% endfor %}
                 </ul>
+                <form class="d-flex" action="/i18n/setlang/" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.path }}">
+                    <select name="language" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+                        <option value="zh-hans" {% if request.LANGUAGE_CODE == 'zh-hans' %}selected{% endif %}>中文</option>
+                    </select>
+                </form>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
+    <div class="container mt-4 flex-grow-1">
         {% block content %}
         {% endblock %}
     </div>
 
-    <footer class="bg-light text-center text-lg-start mt-4">
-        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
-            © 2025 Copyright:
-            <a class="text-dark" href="/">MyCorp.com</a>
+    <footer class="footer bg-dark text-light text-center text-lg-start mt-auto">
+        <div class="text-center p-4 small">
+            © 2025 MyCorp — All rights reserved.
         </div>
     </footer>
 
